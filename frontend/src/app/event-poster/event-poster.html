@@ -1,0 +1,5 @@
+@if (failed()) {
+<div class="poster missing">Image unavailable</div>
+} @else {
+<img class="poster" src="/api/events/{{ eventId() }}/image" alt="" loading="lazy" (error)="failed.set(true)">
+}

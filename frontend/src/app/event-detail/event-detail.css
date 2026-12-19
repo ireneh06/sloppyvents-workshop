@@ -1,0 +1,30 @@
+.detail { max-width: 820px; margin: auto; }
+
+.detail time { font-size: 16px; }
+.description {
+  font-size: 18px;
+  margin-top: 18px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.booking {
+  display: flex;
+  align-items: center;
+  margin: 28px 0;
+  padding-block: 22px;
+  border-block: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+}
+
+li { overflow-wrap: anywhere; color: var(--muted); }

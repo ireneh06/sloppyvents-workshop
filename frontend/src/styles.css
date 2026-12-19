@@ -1,0 +1,115 @@
+@import '@fontsource-variable/geist';
+
+:root {
+  --ink: #101c38;
+  --muted: #556077;
+  --border: #dfe2e8;
+  --paper: #f8f9fb;
+  font: 16px/1.5 'Geist Variable', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+h1, h2 { overflow-wrap: anywhere; line-height: 1.15; }
+h1 {
+  font-size: clamp(32px, 4vw, 46px);
+  letter-spacing: -.035em;
+  font-weight: 740;
+}
+
+h2 {
+  font-size: 23px;
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+
+time {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3553a4;
+  margin-bottom: 6px;
+}
+
+button, .button {
+  background: var(--ink);
+  color: white;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 9px;
+  font: 600 15px/1.35 'Geist Variable', sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover, .button:hover { background: #273f70; }
+button:disabled { opacity: .7; cursor: wait; }
+
+.back {
+  display: inline-block;
+  font-weight: 550;
+  text-decoration: none;
+  margin-bottom: 22px;
+}
+
+form {
+  margin: auto;
+  display: grid;
+  gap: 20px;
+}
+
+form h1 { font-size: 36px; margin-bottom: 6px; }
+form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 550;
+  font-size: 15px;
+  min-width: 0;
+}
+
+input, textarea {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  color: inherit;
+  font: 400 16px/1.5 'Geist Variable', sans-serif;
+  padding: 11px 14px;
+  border: 1px solid #cdd2db;
+  border-radius: 9px;
+}
+
+small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+[role=alert] { color: #ac2436; font-weight: 550; }
+
+@media (max-width: 680px) {
+  form { grid-template-columns: minmax(0, 1fr); }
+}
+
+.loading {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+}
+
+.loading::before {
+  content: '';
+  border-radius: 50%;
+  border: 4px solid #dfe2e8;
+  border-top-color: var(--ink);
+  width: 28px;
+  height: 28px;
+  animation: spin .9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

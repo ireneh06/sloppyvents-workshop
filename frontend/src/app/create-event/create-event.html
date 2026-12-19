@@ -1,0 +1,14 @@
+<form class="editor" (submit)="submit($event)">
+  <a class="back" routerLink="/">← All events</a>
+  <h1>Create event</h1>
+  <label>Title<input name="title" maxlength="120" required></label>
+  <label>Description<textarea name="description" rows="4" maxlength="5000" required></textarea></label>
+  <label>Date and time (local)<input name="startsAt" type="datetime-local" required></label>
+  <label>Capacity<input name="capacity" type="number" min="1" max="100000" required></label>
+  <label>Event image<input name="image" type="file" accept="image/jpeg,image/png" required>
+    <small>JPEG or PNG, up to 8 MB and 16 megapixels.</small>
+  </label>
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+  <button [disabled]="busy()">{{ busy() ? 'Publishing…' : 'Create and publish' }}</button>
+  <small role="status">{{ busy() ? 'Please keep this page open.' : 'Also publishes to Eventbrite and Meetup.' }}</small>
+</form>

@@ -1,0 +1,20 @@
+.poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+}
+
+.missing {
+  display: grid;
+  place-items: center;
+  background: #e7ebf2;
+  color: var(--muted);
+}
+
+:host(.full) .poster {
+  border-radius: 16px;
+  margin-bottom: 26px;
+  object-fit: contain;
+  background: #e7ebf2;
+}

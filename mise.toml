@@ -1,0 +1,58 @@
+[tools]
+java = "temurin-21"
+node = "24"
+k6 = "2.4.0"
+
+[tasks.db]
+run = "docker compose up -d --wait db"
+
+[tasks.setup]
+depends = ["db"]
+run = ["npm ci --prefix frontend --no-audit --no-fund", "docker compose build backend"]
+
+[tasks.backend]
+depends = ["db"]
+run = "docker compose up --build --no-deps backend"
+
+[tasks.frontend]
+dir = "frontend"
+run = "npm start"
+
+[tasks.dev]
+depends = ["backend", "frontend"]
+
+[tasks.start]
+run = "docker compose up -d --build --wait"
+
+[tasks.stop]
+run = "docker compose --profile pair down"
+
+[tasks.reset]
+depends = ["db"]
+run = "node scripts/database.mjs reset"
+
+[tasks.large]
+depends = ["db"]
+run = "node scripts/database.mjs large"
+
+[tasks.check]
+run = "node scripts/database.mjs check"
+
+[tasks.cpu]
+description = "Show CPU limits, reset both to 1 or give one service 2 CPUs"
+run = "node scripts/cpu.mjs"
+
+[tasks.load]
+run = "node scripts/load.mjs"
+
+[tasks.test]
+dir = "frontend"
+run = ["npx playwright install chromium", "npm test"]
+
+[tasks.unit]
+dir = "backend"
+run = "./mvnw test"
+
+[tasks.k6]
+description = "Run smoke, read-only, browse-and-publish or the Lab 4 challenge"
+run = "node load-tests/run.mjs"

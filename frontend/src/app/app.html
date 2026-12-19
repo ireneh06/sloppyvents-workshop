@@ -1,0 +1,13 @@
+<header>
+  <nav class="wrap">
+    <a routerLink="/" class="brand"><img src="ticket.svg" alt="" width="42">Sloppyvents</a>
+    @if (api.student(); as student) {
+      <a class="create" routerLink="/create"><span aria-hidden="true">+</span> Create event</a>
+      <span class="user">{{ student.name }}</span>
+      <button (click)="signOut()">Sign out</button>
+    } @else {
+      <a class="button" routerLink="/signin" [queryParams]="{ next: nextPage() }">Sign in</a>
+    }
+  </nav>
+</header>
+<main class="wrap"><router-outlet /></main>

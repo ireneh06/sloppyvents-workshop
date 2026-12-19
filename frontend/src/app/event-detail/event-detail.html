@@ -1,0 +1,32 @@
+<article class="detail">
+  <a routerLink="/" class="back">← All events</a>
+  @if (event(); as item) {
+    <event-poster class="full" [eventId]="item.id" />
+    <time>{{ item.startsAt | date:'EEEE, MMMM d, y · HH:mm' }} · FH Hagenberg</time>
+    <h1>{{ item.title }}</h1>
+    <p class="description">{{ item.description }}</p>
+    <div class="booking">
+      <strong>{{ item.remainingSeats }} of {{ item.capacity }} seats left</strong>
+      @if (registered()) {
+        <strong role="status">✓ You’re registered</strong>
+      } @else if (!item.remainingSeats) {
+        <strong>Event full</strong>
+      } @else if (api.student()) {
+        <button (click)="register()" [disabled]="busy()">{{ busy() ? 'Registering…' : 'Register' }}</button>
+      } @else {
+        <a class="button" routerLink="/signin" [queryParams]="{ next: '/events/' + id }">Sign in to register</a>
+      }
+    </div>
+    <h2>Attendees ({{ item.attendees.length }})</h2>
+    <ul>
+      @for (person of item.attendees; track $index) {
+        <li>{{ person.name }}</li>
+      } @empty {
+        <li>Be the first to register.</li>
+      }
+    </ul>
+  } @else if (!error()) {
+    <div class="loading" role="status">Loading event…</div>
+  }
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+</article>

@@ -1,0 +1,19 @@
+<form (submit)="submit($event)">
+  <h1>{{ signup ? 'Create account' : 'Sign in' }}</h1>
+  @if (signup) {
+    <label>Full name<input name="name" autocomplete="name" required maxlength="80"></label>
+  }
+  <label>Email<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+  <label>Password
+    <input type="password" name="password" minlength="8" maxlength="72" required
+           [autocomplete]="signup ? 'new-password' : 'current-password'">
+    @if (signup) { <small>Use at least 8 characters.</small> }
+  </label>
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+  <button [disabled]="busy()">{{ signup ? 'Create account' : 'Sign in' }}</button>
+  @if (signup) {
+    <p>Already registered? <a routerLink="/signin" queryParamsHandling="preserve">Sign in</a></p>
+  } @else {
+    <p>New to Sloppyvents? <a routerLink="/signup" queryParamsHandling="preserve">Create account</a></p>
+  }
+</form>

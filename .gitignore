@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.angular/
+target/
+uploads/
+test-results/
+playwright-report/
+.DS_Store
+.idea/
+.env
+
+load-tests/*.html
+load-tests/challenge-*.csv

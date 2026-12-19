@@ -1,0 +1,55 @@
+.wrap { width: min(1140px, 91%); margin: auto; }
+main { padding-block: 48px 80px; }
+header { background: white; border-bottom: 1px solid var(--border); }
+
+nav, .brand, .create { display: flex; align-items: center; }
+nav {
+  min-height: 78px;
+  gap: 30px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+nav a { text-decoration: none; }
+
+.brand {
+  margin-right: auto;
+  gap: 9px;
+  font-size: 25px;
+  letter-spacing: -1.2px;
+  font-weight: 800;
+}
+
+.create { gap: 6px; }
+.create span { font-size: 22px; font-weight: 400; }
+.user {
+  max-width: 160px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 950px) {
+  .user { display: none; }
+}
+
+@media (max-width: 680px) {
+  nav {
+    min-height: 66px;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .brand { font-size: 20px; gap: 4px; }
+  .brand img { width: 32px; }
+  nav .button, nav button { font-size: 14px; padding: 9px 13px; }
+  .create { gap: 2px; }
+  .create span { display: none; }
+  main { padding-block: 28px 50px; }
+}
+
+@media (max-width: 390px) {
+  nav { gap: 9px; font-size: 13px; }
+  .brand { font-size: 18px; }
+  .brand img { width: 27px; }
+  nav button, nav .button { padding: 8px; font-size: 13px; }
+}

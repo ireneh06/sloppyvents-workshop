@@ -1,0 +1,76 @@
+name: sloppyvents
+x-server: &server
+  build: ./backend
+  cpus: 1.0
+  mem_limit: 1g
+  environment:
+    JAVA_TOOL_OPTIONS: -Xmx512m
+    DB_HOST: db
+    SERVER_ADDRESS: 0.0.0.0
+    POSTERS: /app/posters
+    DB_PORT: 3306
+    POOL_SIZE: ${POOL_SIZE:-10}
+    REQUEST_THREADS: ${REQUEST_THREADS:-8}
+    EVENTBRITE: ${EVENTBRITE:-success}
+    MEETUP: ${MEETUP:-success}
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/session"]
+    interval: 5s
+    start_interval: 1s
+    start_period: 15s
+    timeout: 5s
+    retries: 12
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: mysql:8.4
+    cpus: 1.0
+    mem_limit: 1g
+    environment:
+      MYSQL_DATABASE: campus
+      MYSQL_USER: student
+      MYSQL_PASSWORD: workshop
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:13318:3306"
+    volumes:
+      - data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysql", "-h127.0.0.1", "-ustudent", "-pworkshop", "campus", "-e", "SELECT id FROM events LIMIT 1"]
+      interval: 2s
+      timeout: 5s
+      retries: 45
+
+  backend:
+    <<: *server
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./posters:/app/posters:ro
+      - uploads:/app/uploads
+
+  second:
+    <<: *server
+    profiles: [pair]
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./posters:/app/posters:ro
+      - second-uploads:/app/uploads
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:4200:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  data:
+  uploads:
+  second-uploads:

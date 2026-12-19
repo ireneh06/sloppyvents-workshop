@@ -1,0 +1,40 @@
+@if (loading()) {
+  <div class="loading" role="status">Loading events…</div>
+} @else if (error()) {
+  <p role="alert">{{ error() }} <a href="/">Reload events</a></p>
+} @else {
+  <div class="toolbar">
+    <div>
+      <div class="campus">
+        <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        FH Hagenberg
+      </div>
+      <h1>Upcoming events</h1>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input #query type="search" aria-label="Search events" placeholder="Search events"
+             (input)="search.set(query.value)">
+    </label>
+  </div>
+  <section class="grid" aria-label="Upcoming events">
+    @for (event of events(); track event.id) {
+      <a class="card" [hidden]="!matches().has(event)" [routerLink]="['/events', event.id]">
+        <event-poster [eventId]="event.id" />
+        <div class="summary">
+          <time [attr.datetime]="event.startsAt">{{ event.startsAt | date:'EEE, MMM d' }} · {{ event.startsAt | date:'HH:mm' }}</time>
+          <h2>{{ event.title }}</h2>
+          <div class="attendance">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4a4 4 0 0 1 0 8m2 3a5 5 0 0 1 4 5v1"/></svg>
+            {{ event.attendees.length }} / {{ event.capacity }} attending
+            @if (event.remainingSeats === 0) { <strong>Full</strong> }
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </div>
+        </div>
+      </a>
+    }
+    @if (matches().size === 0) {
+      <p>No events found. Try a different search.</p>
+    }
+  </section>
+}
